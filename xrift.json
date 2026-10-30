@@ -1,0 +1,9 @@
+{
+  "item": {
+    "distDir": "./dist",
+    "buildCommand": "npm run build",
+    "title": "TRPG PCパネル",
+    "description": "TRPGのPC名・PL名・画像・共通ステータスを管理するデスクトップ向け共有パネル。イニシアティブ順の並べ替え、複数の連動キャラクターコマ、名前付きデータの自動保存・切替・独立複製に対応。ログイン済み参加者は編集でき、ゲストは閲覧のみです。保存データと登録画像は公開読み取りです。",
+    "thumbnailPath": "pc-panel-thumbnail.png"
+  }
+}
