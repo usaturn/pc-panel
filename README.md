@@ -44,12 +44,13 @@ npm run dev -- --host 0.0.0.0 --port 5173 --strictPort
 
 実 XRift での複数端末・再接続・SDK のファイル配信・実際の容量／レート制限・上限人数での描画性能・VR は未確認です。マップ吸着や追従は含みません。公開状況と実ホスト上の動作確認は別に扱います。
 
+検証の入口は `scripts/verify.sh` です。`npm ci`、型検査、テスト、ビルドの後に `xrift check --json` を実行し、全件が APPROVE で REJECT と REVIEW が無いときだけ成功します。開発サーバーを止めてから実行してください。
+
 ```bash
-npm run typecheck
-npm run test:unit
-# 開発サーバーを止めてから実行
-xrift check --build
+./scripts/verify.sh
 ```
+
+GitHub Actions のジョブ `verify`（`.github/workflows/ci.yml`）は、PR・`main` への push・手動実行で同じ `./scripts/verify.sh` を実行します。
 
 ブラウザー検証は親開発環境の Python Playwright を使います。出力先は親の `agent_tmp.py mkdir` が作るセッションディレクトリなどを指定します。
 
